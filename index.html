@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Марина Соболь — косметолог-дерматолог, Київ</title>
+<style>
+  :root {
+    --bg: #1a1a1a;
+    --bg-soft: #2b2420;
+    --gold: #c9a876;
+    --gold-soft: #e3cda4;
+    --text: #f2ece3;
+    --text-muted: #b9b0a3;
+    --card: #241f1c;
+    --border: rgba(201, 168, 118, 0.2);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Sticky booking bar */
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .sticky-bar .btn {
+    padding: 10px 24px;
+    font-size: 0.95rem;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(160deg, var(--bg-soft) 0%, var(--bg) 100%);
+    color: var(--text);
+    padding: 70px 0 80px;
+    text-align: center;
+  }
+
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 2.3rem;
+    letter-spacing: 0.5px;
+  }
+
+  header p.subtitle {
+    margin: 0 0 24px;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  header p.city {
+    margin: 0 0 34px;
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(201, 168, 118, 0.25);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
+    color: #241f1c;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--gold);
+  }
+
+  .btn-tel {
+    background: transparent;
+    color: var(--gold);
+    border: 2px solid var(--border);
+  }
+
+  /* Sections */
+  section {
+    padding: 70px 0;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 44px;
+    color: var(--gold-soft);
+    letter-spacing: 0.3px;
+  }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* About */
+  .about {
+    background: var(--bg);
+  }
+
+  .about p {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+  }
+
+  /* Services */
+  .services {
+    background: var(--bg-soft);
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 24px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(201, 168, 118, 0.15);
+  }
+
+  .service-card .icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .service-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+
+  .service-card .price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* Why choose */
+  .why {
+    background: var(--bg);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .why-card {
+    text-align: center;
+    padding: 24px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+  }
+
+  .why-card .icon {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+  }
+
+  .why-card h3 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+    color: var(--text);
+  }
+
+  .why-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Reviews */
+  .reviews {
+    background: var(--bg-soft);
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+  }
+
+  .review-card p.text {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    margin: 0 0 14px;
+  }
+
+  .review-card p.author {
+    margin: 0;
+    color: var(--gold);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* FAQ */
+  .faq {
+    background: var(--bg);
+  }
+
+  .faq-list {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.02rem;
+    font-weight: 600;
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .faq-question .arrow {
+    color: var(--gold);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-item.open .faq-question .arrow {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 24px;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    padding: 0 24px 20px;
+  }
+
+  .faq-answer p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+  }
+
+  /* Contacts / footer */
+  footer {
+    background: var(--bg-soft);
+    color: var(--text);
+    padding: 60px 0 50px;
+    text-align: center;
+  }
+
+  footer h2 {
+    color: var(--gold-soft);
+  }
+
+  footer .schedule {
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 30px;
+  }
+
+  footer .cta-buttons {
+    margin-bottom: 10px;
+  }
+
+  /* Back to top */
+  .back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
+    color: #241f1c;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    z-index: 200;
+  }
+
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    header {
+      padding: 50px 0 60px;
+    }
+
+    header h1 {
+      font-size: 1.7rem;
+    }
+
+    .service-grid,
+    .why-grid,
+    .review-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+    }
+
+    .sticky-bar {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sticky-bar">
+    <a href="#" class="btn btn-gold">Записатись</a>
+  </div>
+
+  <header>
+    <div class="container">
+      <h1>Марина Соболь</h1>
+      <p class="subtitle">Косметолог-дерматолог</p>
+      <p class="city">Київ</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-gold">Записатися у Viber</a>
+        <a href="#" class="btn btn-outline">Записатися у Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about fade-in">
+    <div class="container">
+      <h2>Про лікаря</h2>
+      <p>
+        Сертифікований дерматокосметолог. Індивідуальний підбір програми
+        догляду з урахуванням особливостей шкіри, робота за сучасними
+        протоколами у стерильних умовах.
+      </p>
+    </div>
+  </section>
+
+  <section class="services fade-in">
+    <div class="container">
+      <h2>Послуги та ціни</h2>
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="icon">🩺</div>
+          <h3>Консультація дерматолога</h3>
+          <div class="price">500 грн</div>
+        </div>
+        <div class="service-card">
+          <div class="icon">✨</div>
+          <h3>Чистка обличчя</h3>
+          <div class="price">1100 грн</div>
+        </div>
+        <div class="service-card">
+          <div class="icon">🌿</div>
+          <h3>Пілінг</h3>
+          <div class="price">від 900 грн</div>
+        </div>
+        <div class="service-card">
+          <div class="icon">💉</div>
+          <h3>Мезотерапія</h3>
+          <div class="price">від 1500 грн</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why fade-in">
+    <div class="container">
+      <h2>Чому обирають</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="icon">🎓</div>
+          <h3>Сертифікований фахівець</h3>
+          <p>Дерматокосметолог з відповідною сертифікацією.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">🧴</div>
+          <h3>Індивідуальний підхід</h3>
+          <p>Підбір програми догляду під особливості шкіри.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">🧼</div>
+          <h3>Стерильність</h3>
+          <p>Сучасні протоколи та дотримання стерильності.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews fade-in">
+    <div class="container">
+      <h2>Відгуки</h2>
+      <div class="review-grid">
+        <div class="review-card">
+          <p class="text">
+            Прийшла на консультацію та чистку обличчя. Все пояснили детально,
+            підібрали догляд під мою шкіру.
+          </p>
+          <p class="author">— О. К.</p>
+        </div>
+        <div class="review-card">
+          <p class="text">
+            Записувалась на пілінг. Атмосфера охайна, лікар уважно слухає
+            та відповідає на всі питання.
+          </p>
+          <p class="author">— Н. П.</p>
+        </div>
+        <div class="review-card">
+          <p class="text">
+            Ходжу вже кілька місяців на процедури. Подобається індивідуальний
+            підхід і те, що завжди пояснюють кожен крок.
+          </p>
+          <p class="author">— І. С.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq fade-in">
+    <div class="container">
+      <h2>Часті запитання</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            Як записатися на прийом?
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Написати у Viber або Telegram, або зателефонувати за вказаним номером — узгодимо зручний час.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Чи потрібна попередня підготовка до процедур?
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Залежить від конкретної процедури — деталі та рекомендації надаються під час консультації.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Скільки триває прийом?
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Тривалість залежить від обраної послуги — консультація займає в середньому 30 хвилин.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Чи можна перенести запис?
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Так, достатньо написати у Viber або Telegram заздалегідь, і час буде перенесено.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade-in">
+    <div class="container">
+      <h2>Контакти й графік</h2>
+      <p class="schedule">Вт–Сб: 10:00–18:00</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-gold">Написати у Viber</a>
+        <a href="#" class="btn btn-outline">Написати у Telegram</a>
+        <a href="tel:+380000000000" class="btn btn-tel">Подзвонити</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Нагору">↑</button>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Fade-in on scroll
+    var fadeEls = document.querySelectorAll('.fade-in');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(function (el) { observer.observe(el); });
+
+    // Back to top button
+    var backToTop = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 400) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
